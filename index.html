@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ম্যাট্রিক্স ও নির্ণায়ক বহুনির্বাচনী প্রশ্ন</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- MathJax for rendering LaTeX -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        body {
+            font-family: 'Hind Siliguri', sans-serif;
+        }
+        .option-label {
+            display: block;
+            padding: 12px 16px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .option-label:hover {
+            background-color: #f3f4f6;
+            border-color: #4f46e5;
+        }
+        input[type="radio"]:checked + .option-label {
+            background-color: #e0e7ff;
+            border-color: #4f46e5;
+            color: #312e81;
+            font-weight: 600;
+        }
+        .correct {
+            background-color: #dcfce7 !important;
+            border-color: #22c55e !important;
+        }
+        .incorrect {
+            background-color: #fee2e2 !important;
+            border-color: #ef4444 !important;
+        }
+        input[type="radio"] {
+            display: none;
+        }
+        .input-field {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+        .explanation {
+            background-color: #eef2ff;
+            border-left: 4px solid #4f46e5;
+            padding: 12px;
+            margin-top: 16px;
+            border-radius: 4px;
+            color: #3730a3;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <div class="container mx-auto max-w-3xl px-4 py-8 sm:py-12">
+        <header class="text-center mb-6">
+            <p class="text-3xl font-bold text-teal-600 mb-2">Loknath Math Teaching Home</p>
+            <h1 class="text-3xl sm:text-4xl font-bold text-indigo-700">ম্যাট্রিক্স ও নির্ণায়ক বহুনির্বাচনী প্রশ্ন</h1>
+            <p class="mt-2 text-lg text-gray-600">উচ্চতর গণিত ১ম পত্র</p>
+            <div class="mt-4 text-gray-700 font-semibold text-base">
+                <span>পূর্ণমান: ২০</span> | <span>সময়: ২০ মিনিট</span>
+            </div>
+        </header>
+
+        <div id="info-container" class="p-6 bg-white rounded-xl shadow-md border border-gray-200 mb-6">
+            <h3 class="font-semibold text-lg mb-4">পরীক্ষার্থীর তথ্য</h3>
+            <div class="space-y-4">
+                <div>
+                    <label for="studentName" class="block mb-1 font-medium">নাম:</label>
+                    <input type="text" id="studentName" class="input-field" placeholder="তোমার পুরো নাম লিখুন" required>
+                </div>
+                <div>
+                    <label for="studentMobile" class="block mb-1 font-medium">মোবাইল নম্বর:</label>
+                    <input type="tel" id="studentMobile" class="input-field" placeholder="তোমার মোবাইল নম্বর লিখুন" required>
+                </div>
+                <p id="validation-error" class="text-red-600 text-sm hidden">অনুগ্রহ করে তোমার নাম এবং মোবাইল নম্বর দাও।</p>
+                <button id="startBtn" class="w-full bg-green-600 text-white font-bold py-3 px-8 rounded-lg shadow-lg hover:bg-green-700 transition-transform transform hover:scale-105">
+                    পরীক্ষা শুরু করুন
+                </button>
+            </div>
+        </div>
+
+        <div id="quiz-section" class="hidden">
+            <div class="sticky top-0 z-10 py-2 bg-gray-50/80 backdrop-blur-sm text-center mb-6">
+                <div id="timer" class="text-xl font-bold text-red-600 bg-white p-3 rounded-lg shadow-md inline-block border border-gray-200">
+                    সময় বাকি: ২০:০০
+                </div>
+            </div>
+
+            <div id="quiz-container" class="space-y-8">
+                <!-- Questions will be dynamically inserted here by JavaScript -->
+            </div>
+
+            <div class="mt-10 text-center">
+                <button id="submitBtn" class="bg-indigo-600 text-white font-bold py-3 px-8 rounded-lg shadow-lg hover:bg-indigo-700 transition-transform transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                    পরীক্ষা জমা দিন
+                </button>
+            </div>
+        </div>
+
+        <div id="results-container" class="mt-10 p-6 bg-white rounded-xl shadow-lg border border-gray-200 hidden">
+            <h2 class="text-2xl font-bold text-center mb-4">তোমার ফলাফল</h2>
+            <p id="score" class="text-center text-3xl font-bold text-indigo-600"></p>
+            <p id="feedback" class="text-center text-lg mt-2 text-gray-700"></p>
+            <p id="submission-status" class="text-center mt-4 text-sm text-gray-600"></p>
+        </div>
+    </div>
+    
+    <footer class="text-center py-6 mt-8 border-t">
+        <p class="text-base font-semibold text-gray-700">ক্রিয়েটর: লোকনাথ বণিক, প্রভাষক (গণিত)</p>
+        <p class="text-base font-semibold text-gray-700">মোবাইল নম্বর: 01748929957</p>
+    </footer>
+
+    <script>
+        // !!! IMPORTANT !!! Replace this with your Google Apps Script URL.
+        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyFCfh3H2m3woDNtYcOFyaUFeGO6ucdIDOomJRGxXKCgcWwpUIOWMHCk1Io15LDoo46Xg/exec';
+
+        const quizData = [
+            { chapter: "ম্যাট্রিক্স ও নির্ণায়ক", question: "$$\\begin{bmatrix}4&0&-2\\\\ 0&5&m\\\\ -2&4&5\\end{bmatrix}$$ ম্যাট্রিক্সটি প্রতিসম হলে $$m$$ = ?", options: ["0", "-2", "4", "5"], correctAnswer: 2, explanation: "প্রতিসম ম্যাট্রিক্সের শর্ত $$a_{ij} = a_{ji}$$। এখানে $$a_{23} = m$$ এবং $$a_{32} = 4$$, সুতরাং $$m=4$$।" },
+            { chapter: "ম্যাট্রিক্স ও নির্ণায়ক", question: "$$\\begin{bmatrix}0&5&-3\\\\ -5&0&y\\\\ x&4&0\\end{bmatrix}$$ বিপ্রতিসম ম্যাট্রিক্স হলে $$(x,y)=?$$", options: ["(-3,-4)", "(-3, 4)", "(3,-4)", "(3, 4)"], correctAnswer: 2, explanation: "বিপ্রতিসম ম্যাট্রিক্সের শর্ত $$a_{ij} = -a_{ji}$$। $$x = -a_{13} = -(-3) = 3$$ এবং $$y = -a_{32} = -4$$।" },
+            { chapter: "ম্যাট্রিক্স ও নির্ণায়ক", question: "$$A^2=A$$ হলে A ম্যাট্রিক্সটি-", options: ["সমঘাতী", "ব্যতিক্রমী", "প্রতিসম", "অব্যতিক্রমী"], correctAnswer: 0, explanation: "যে বর্গ ম্যাট্রিক্সের জন্য $$A^2=A$$ হয়, তাকে সমঘাতী বা Idempotent ম্যাট্রিক্স বলে।" },
+            { chapter: "ম্যাট্রিক্স ও নির্ণায়ক", question: "$$A$$ যদি একটি বর্গ ম্যাট্রিক্স এবং $$A^2=I$$ হয়, তবে $$A$$ কে বলে-", options: ["শূন্যঘাতি ম্যাট্রিক্স", "অভেদঘাতি ম্যাট্রিক্স", "শূন্য ম্যাট্রিক্স", "বিপ্রতিসম ম্যাট্রিক্স"], correctAnswer: 1, explanation: "যে বর্গ ম্যাট্রিক্সের জন্য $$A^2=I$$ (অভেদক ম্যাট্রিক্স) হয়, তাকে অভেদঘাতি বা Involutory ম্যাট্রিক্স বলে।" },
+            { chapter: "ম্যাট্রিক্স ও নির্ণায়ক", question: "$$A=\\begin{bmatrix}1&2&3\\\\ 4&-1&2\\\\ 0&1&-5\\end{bmatrix}$$ হলে $$A+3I$$ = ?", options: ["$$\\begin{bmatrix}-2&2&3\\\\ 4&-4&2\\\\ 0&1&-8\\end{bmatrix}$$", "$$\\begin{bmatrix}-2&2&3\\\\ 4&2&2\\\\ 0&1&-2\\end{bmatrix}$$", "$$\\begin{bmatrix}4&2&3\\\\ 4&2&2\\\\ 0&1&-2\\end{bmatrix}$$", "$$\\begin{bmatrix}-2&5&3\\\\ 4&-1&5\\\\ 0&4&-2\\end{bmatrix}$$"], correctAnswer: 2, explanation: "$$A+3I$$ মানে হলো A ম্যাট্রিক্সের প্রধান কর্ণের প্রতিটি ভুক্তির সাথে ৩ যোগ করা।" },
+            { chapter: "ম্যাট্রিক্স ও নির্ণায়ক", question: "A ও B ম্যাট্রিক্সের ক্রম যথাক্রমে $$5 \\times 3$$ ও $$3 \\times 4$$ হলে AB ম্যাট্রিক্সের ক্রম কোনটি?", options: ["$$4 \\times 5$$", "$$5 \\times 4$$", "$$3 \\times 3$$", "$$4 \\times 3$$"], correctAnswer: 1, explanation: "ম্যাট্রিক্স গুণের নিয়ম $$(m \\times n) \\times (n \\times p) = (m \\times p)$$ অনুযায়ী, নতুন ক্রম হবে $$5 \\times 4$$।" },
+            { chapter: "ম্যাট্রিক্স ও নির্ণায়ক", question: "A, B এবং C ম্যাট্রিক্সগুলোর মাত্রা যথাক্রমে $$3 \\times 4, 4 \\times 5$$ এবং $$5 \\times 2$$ হলে $$(AB)C$$ এর মাত্রা-", options: ["$$4 \\times 5$$", "$$3 \\times 2$$", "$$2 \\times 3$$", "$$3 \\times 5$$"], correctAnswer: 1, explanation: "$$AB$$ এর মাত্রা হবে $$3 \\times 5$$। এরপর $$(AB)C$$ এর মাত্রা হবে $$(3 \\times 5)(5 \\times 2) \\rightarrow 3 \\times 2$$।" },
+            { chapter: "ম্যাট্রিক্স ও নির্ণায়ক", question: "$$A=\\begin{bmatrix}1&-2&3 \\end{bmatrix}, B=\\begin{bmatrix}2\\\\ -4\\\\ -1\\end{bmatrix}$$ হলে, $$3AB$$ = কত?", options: ["[-27]", "[-7]", "[7]", "[21]"], correctAnswer: 3, explanation: "$$AB = [1(2)+(-2)(-4)+3(-1)] = [2+8-3] = [7]$$। সুতরাং, $$3AB = 3[7] = [21]$$।" },
+            { chapter: "ম্যাট্রিক্স ও নির্ণায়ক", question: "$$\\begin{vmatrix}2&2&5\\\\ 2&2&6\\\\ 2&2&7\\end{vmatrix}$$ এর (2, 3) তম ভুক্তির অনুরাশি নিচের কোনটি?", options: ["2", "0", "5", "7"], correctAnswer: 1, explanation: "(2, 3) তম ভুক্তির অনুরাশি হলো ২য় সারি ও ৩য় কলাম বাদ দিয়ে গঠিত নির্ণায়কের মান: $$\\begin{vmatrix}2&2\\\\ 2&2\\end{vmatrix} = 4-4=0$$।" },
+            { chapter: "ম্যাট্রিক্স ও নির্ণায়ক", question: "$$\\begin{vmatrix}-2&4&5\\\\ 0&1&2\\\\ 3&-2&5\\end{vmatrix}$$ নির্ণায়কের (2, 3) তম ভুক্তির সহগুণক কত?", options: ["-৮", "-4", "4", "৮"], correctAnswer: 3, explanation: "সহগুণক $$= (-1)^{2+3} \\times \\begin{vmatrix}-2&4\\\\ 3&-2\\end{vmatrix} = -1 \\times (4 - 12) = 8$$।" },
+            { chapter: "ম্যাট্রিক্স ও নির্ণায়ক", question: "$$P=\\begin{bmatrix}3&0&0\\\\ 0&4&0\\\\ 0&0&5\\end{bmatrix}$$ হলে $$|P|$$ এর মান কত?", options: ["12", "20", "60", "120"], correctAnswer: 2, explanation: "কর্ণ ম্যাট্রিক্সের নির্ণায়কের মান হলো এর প্রধান কর্ণের ভুক্তিগুলোর গুণফল: $$3 \\times 4 \\times 5 = 60$$।" },
+            { chapter: "ম্যাট্রিক্স ও নির্ণায়ক", question: "P এর কোন মানের জন্য $$\\begin{vmatrix}1&2&3\\\\ 1&2&P\\\\ 3&5&0\\end{vmatrix}$$ নির্ণায়কটির মান শূন্য হবে?", options: ["-3", "-1", "1", "3"], correctAnswer: 3, explanation: "যদি $$P=3$$ হয়, তবে ১ম ও ২য় সারি একই হয়ে যায়। দুটি সারি বা কলাম একই হলে নির্ণায়কের মান শূন্য হয়।" },
+            { chapter: "ম্যাট্রিক্স ও নির্ণায়ক", question: "$$A=\\begin{bmatrix}x+4&4\\\\ -4&x-4\\end{bmatrix}$$ ম্যাট্রিক্সটি অব্যতিক্রমী হওয়ার শর্ত কোনটি?", options: ["$$x \\ne -4$$", "$$x \\ne 0$$", "$$x \\ne 4$$", "$$x \\ne 4\\sqrt{2}$$"], correctAnswer: 1, explanation: "অব্যতিক্রমী হওয়ার শর্ত $$|A| \\ne 0$$। এখানে $$|A| = (x+4)(x-4) - (-16) = x^2$$। সুতরাং $$x^2 \\ne 0 \\Rightarrow x \\ne 0$$।" },
+            { chapter: "ম্যাট্রিক্স ও নির্ণায়ক", question: "নিচের কোনটি অব্যতিক্রমী ম্যাট্রিক্স?", options: ["$$\\begin{bmatrix}3&6\\\\ 2&4\\end{bmatrix}$$", "$$\\begin{bmatrix}1&1\\\\ 1&2\\end{bmatrix}$$", "$$\\begin{bmatrix}1&3\\\\ 3&9\\end{bmatrix}$$", "$$\\begin{bmatrix}4&1\\\\ 2&3\\end{bmatrix}$$"], correctAnswer: 1, explanation: "অব্যতিক্রমী ম্যাট্রিক্সের নির্ণায়কের মান অশূন্য হয়। এখানে $$\\begin{vmatrix}1&1\\\\ 1&2\\end{vmatrix} = 2-1 = 1 \\ne 0$$।" },
+            { chapter: "ম্যাট্রিক্স ও নির্ণায়ক", question: "$$A=\\begin{bmatrix}8&-5\\\\ 7&2\\end{bmatrix}$$ হলে, adj A = কোনটি?", options: ["$$\\begin{bmatrix}2&5\\\\ -7&-8\\end{bmatrix}$$", "$$\\begin{bmatrix}-2&5\\\\ -7&8\\end{bmatrix}$$", "$$\\begin{bmatrix}8&7\\\\ -5&2\\end{bmatrix}$$", "$$\\begin{bmatrix}2&5\\\\ -7&8\\end{bmatrix}$$"], correctAnswer: 3, explanation: "$$2 \\times 2$$ ম্যাট্রিক্সের অ্যাডজয়েন্ট বের করতে প্রধান কর্ণের ভুক্তি দুটি স্থান পরিবর্তন করে এবং বাকি দুটির চিহ্ন পাল্টে যায়।" },
+            { chapter: "ম্যাট্রিক্স ও নির্ণায়ক", question: "K এর কোন মানের জন্য $$\\begin{bmatrix}k+1&3\\\\ 3&k-1\\end{bmatrix}$$ ম্যাট্রিক্সটি বিপরীতযোগ্য নয়?", options: ["-3", "0", "3", "$$\\pm\\sqrt{10}$$"], correctAnswer: 3, explanation: "বিপরীতযোগ্য নয় মানে নির্ণায়কের মান শূন্য। $$|A| = (k+1)(k-1) - 9 = k^2-10=0 \\Rightarrow k=\\pm\\sqrt{10}$$।" },
+            { chapter: "ম্যাট্রিক্স ও নির্ণায়ক", question: "$$A=\\begin{bmatrix}2&-1\\\\ 5&-3\\end{bmatrix}$$ হলে, $$A^{-1}=?$$", options: ["$$\\begin{bmatrix}2&-1\\\\ 5&-3\\end{bmatrix}$$", "$$\\begin{bmatrix}-3&-1\\\\ -5&-2\\end{bmatrix}$$", "$$\\begin{bmatrix}3&-1\\\\ 5&-2\\end{bmatrix}$$", "$$\\begin{bmatrix}3&1\\\\ -5&2\\end{bmatrix}$$"], correctAnswer: 2, explanation: "$$|A| = -1$$। $$A^{-1} = \\frac{1}{-1}\\begin{bmatrix}-3&1\\\\ -5&2\\end{bmatrix} = \\begin{bmatrix}3&-1\\\\ 5&-2\\end{bmatrix}$$।" },
+            { chapter: "ম্যাট্রিক্স ও নির্ণায়ক", question: "A একটি $$2\\times2$$ ক্রমের ম্যাট্রিক্স এবং $$|A|=5$$ হলে $$|3A|$$ এর মান কত?", options: ["5/9", "5/3", "15", "45"], correctAnswer: 3, explanation: "$$|kA| = k^n|A|$$ সূত্র অনুযায়ী, $$|3A| = 3^2 |A| = 9 \\times 5 = 45$$।" },
+            { chapter: "ম্যাট্রিক্স ও নির্ণায়ক", question: "$$A=\\begin{bmatrix}x+4&8\\\\ 2&x-2\\end{bmatrix}$$ ম্যাট্রিক্সটি ব্যতিক্রমী হলে $$x$$ এর মান কত?", options: ["-4, 2", "-2, 4", "-4, 6", "-6, 4"], correctAnswer: 3, explanation: "ব্যতিক্রমী হলে $$|A|=0$$ হবে। $$(x+4)(x-2) - 16 = x^2+2x-24=0$$। সমাধান করলে $$x = -6, 4$$ পাওয়া যায়।" },
+            { chapter: "ম্যাট্রিক্স ও নির্ণায়ক", question: "$$A=\\begin{bmatrix}3&-2\\\\ 2&2\\end{bmatrix}$$ হলে, $$A^{-1}=?$$", options: ["$$\\frac{1}{10}\\begin{bmatrix}2&2\\\\ -2&3\\end{bmatrix}$$", "$$\\frac{1}{10}\\begin{bmatrix}2&-2\\\\ 2&3\\end{bmatrix}$$", "$$\\frac{1}{10}\\begin{bmatrix}3&2\\\\ -2&2\\end{bmatrix}$$", "$$\\begin{bmatrix}-2&3\\\\ 2&2\\end{bmatrix}$$"], correctAnswer: 0, explanation: "$$|A| = (3)(2) - (-2)(2) = 10$$ এবং $$adj(A) = \\begin{bmatrix}2&2\\\\ -2&3\\end{bmatrix}$$। সুতরাং, $$A^{-1} = \\frac{1}{10}\\begin{bmatrix}2&2\\\\ -2&3\\end{bmatrix}$$।" }
+        ];
+
+        const infoContainer = document.getElementById('info-container');
+        const quizSection = document.getElementById('quiz-section');
+        const startBtn = document.getElementById('startBtn');
+        const quizContainer = document.getElementById('quiz-container');
+        const submitBtn = document.getElementById('submitBtn');
+        const resultsContainer = document.getElementById('results-container');
+        const scoreElement = document.getElementById('score');
+        const feedbackElement = document.getElementById('feedback');
+        const submissionStatus = document.getElementById('submission-status');
+        const timerElement = document.getElementById('timer');
+        const studentNameInput = document.getElementById('studentName');
+        const studentMobileInput = document.getElementById('studentMobile');
+        const validationError = document.getElementById('validation-error');
+
+        let timeLeft = 1200; // 20 minutes = 1200 seconds
+        let timerInterval = null;
+        let submitted = false;
+
+        function buildQuiz() {
+            quizData.forEach((data, index) => {
+                const questionBlock = document.createElement('div');
+                questionBlock.className = 'p-6 bg-white rounded-xl shadow-md border border-gray-200';
+                questionBlock.innerHTML = `
+                    <p class="text-sm font-bold text-indigo-600 mb-2">${data.chapter}</p>
+                    <p class="text-lg font-semibold mb-4">${index + 1}. ${data.question}</p>
+                    <div class="options-container">
+                        ${data.options.map((option, i) => `
+                            <div>
+                                <input type="radio" name="question${index}" value="${i}" id="q${index}o${i}">
+                                <label for="q${index}o${i}" class="option-label">${option}</label>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div class="explanation hidden"></div>
+                `;
+                quizContainer.appendChild(questionBlock);
+            });
+             MathJax.typesetPromise();
+        }
+
+        function showResults() {
+            if (submitted) return;
+            submitted = true;
+            clearInterval(timerInterval);
+            
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'জমা দেওয়া হচ্ছে...';
+            submissionStatus.textContent = 'তোমার উত্তরপত্রটি আমাদের সার্ভারে জমা হচ্ছে...';
+
+            const answerContainers = quizContainer.querySelectorAll('.options-container');
+            let score = 0;
+            const formData = new FormData();
+            formData.append('student_name', studentNameInput.value.trim());
+            formData.append('student_mobile', studentMobileInput.value.trim());
+            
+            quizData.forEach((currentQuestion, questionNumber) => {
+                const questionBlock = answerContainers[questionNumber].parentElement;
+                const selector = `input[name=question${questionNumber}]:checked`;
+                const userAnswerNode = questionBlock.querySelector(selector);
+                const labels = questionBlock.querySelectorAll('label');
+                const correctLabel = labels[currentQuestion.correctAnswer];
+                correctLabel.classList.add('correct');
+
+                let userAnswerText = "উত্তর দেওয়া হয়নি";
+                if (userAnswerNode) {
+                    const userAnswer = parseInt(userAnswerNode.value);
+                    userAnswerText = currentQuestion.options[userAnswer].replace(/\$\$/g, ''); 
+                    if (userAnswer === currentQuestion.correctAnswer) {
+                        score++;
+                    } else {
+                        const wrongLabel = labels[userAnswer];
+                        wrongLabel.classList.add('incorrect');
+                    }
+                }
+                
+                const explanationDiv = questionBlock.querySelector('.explanation');
+                explanationDiv.innerHTML = `<strong>ব্যাখ্যা:</strong> ${currentQuestion.explanation}`;
+                explanationDiv.classList.remove('hidden');
+                
+                formData.append(`question_${questionNumber + 1}`, currentQuestion.question.replace(/\$\$/g, ''));
+                formData.append(`answer_${questionNumber + 1}`, userAnswerText);
+            });
+            
+            MathJax.typesetPromise(); // Re-render for explanations
+            formData.append('score', score);
+            formData.append('total', quizData.length);
+
+            scoreElement.innerText = `সঠিক উত্তর: ${score} / ${quizData.length}`;
+            let feedbackText = "";
+            if (score === quizData.length) feedbackText = "দারুণ! তোমার সবগুলো উত্তর সঠিক হয়েছে।";
+            else if (score >= quizData.length * 0.8) feedbackText = "খুব ভালো! তোমার প্রস্তুতি প্রশংসার যোগ্য।";
+            else if (score >= quizData.length * 0.5) feedbackText = "অনুশীলন চালিয়ে যাও, তুমি আরও ভালো করবে!";
+            else feedbackText = "তোমার আরও অনুশীলনের প্রয়োজন। আবার চেষ্টা করো।";
+            feedbackElement.innerText = feedbackText;
+
+            if (timeLeft <= 0) {
+                const timeUpMessage = document.createElement('p');
+                timeUpMessage.textContent = "সময় শেষ হয়ে যাওয়ায় তোমার পরীক্ষা স্বয়ংক্রিয়ভাবে জমা দেওয়া হয়েছে।";
+                timeUpMessage.className = 'text-center font-semibold text-red-600 mb-4';
+                resultsContainer.insertBefore(timeUpMessage, resultsContainer.firstChild);
+            }
+
+            resultsContainer.classList.remove('hidden');
+            submitBtn.textContent = 'জমা দেওয়া হয়েছে';
+            submitBtn.classList.add('cursor-not-allowed', 'opacity-70');
+            document.querySelectorAll('input[type="radio"]').forEach(radio => radio.disabled = true);
+            window.scrollTo(0, document.body.scrollHeight);
+
+            if (SCRIPT_URL === 'YOUR_APPS_SCRIPT_URL_HERE' || SCRIPT_URL === '') {
+                submissionStatus.textContent = 'ত্রুটি: গুগল শিটের URL সেট করা হয়নি। অনুগ্রহ করে অ্যাডমিনের সাথে যোগাযোগ করো।';
+                submissionStatus.style.color = 'red';
+                return;
+            }
+
+            fetch(SCRIPT_URL, { method: 'POST', body: formData, mode: 'no-cors'})
+                .then(() => {
+                    submissionStatus.textContent = 'তোমার উত্তরপত্র সফলভাবে জমা হয়েছে।';
+                    submissionStatus.style.color = 'green';
+                })
+                .catch(error => {
+                    submissionStatus.textContent = 'দুঃখিত, উত্তরপত্র জমা দিতে একটি নেটওয়ার্ক সমস্যা হয়েছে।';
+                    submissionStatus.style.color = 'red';
+                    console.error('Error!', error.message);
+                });
+        }
+
+        function startTimer() {
+            const banglaDigits = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+            const toBangla = (numStr) => {
+                return String(numStr).padStart(2, '0').split('').map(digit => banglaDigits[digit]).join('');
+            };
+
+            timerInterval = setInterval(() => {
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    showResults();
+                    return;
+                }
+                timeLeft--;
+                const minutes = toBangla(Math.floor(timeLeft / 60));
+                const seconds = toBangla(timeLeft % 60);
+                timerElement.textContent = `সময় বাকি: ${minutes}:${seconds}`;
+            }, 1000);
+        }
+
+        startBtn.addEventListener('click', () => {
+            const studentName = studentNameInput.value.trim();
+            const studentMobile = studentMobileInput.value.trim();
+            if (!studentName || !studentMobile) {
+                validationError.classList.remove('hidden');
+                return;
+            }
+            validationError.classList.add('hidden');
+            infoContainer.classList.add('hidden');
+            quizSection.classList.remove('hidden');
+            startTimer();
+        });
+
+        submitBtn.addEventListener('click', showResults);
+        
+        buildQuiz();
+    </script>
+</body>
+</html>
+
